@@ -51,16 +51,15 @@ snapped to the printer's dot grid. That includes labels sitting on a letter-size
 
 ## Install
 
-Paste this into Terminal. It downloads the installer and opens it, with no Gatekeeper warning:
+**[Download Tearoff.pkg](https://github.com/au12/Tearoff/releases/download/latest/Tearoff.pkg)** and open it. It's signed with
+a Developer ID and notarized by Apple, so it opens like any other installer.
+
+Or paste this into Terminal, which downloads the same installer and opens it:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/au12/Tearoff/main/get.sh | bash
 ```
 
-Or **[download Tearoff.pkg](https://github.com/au12/Tearoff/releases/download/latest/Tearoff.pkg)** in a browser. Tearoff isn't
-signed by a paid Apple Developer account, so macOS will say *"Tearoff.pkg" Not Opened*. Click **Done**, open **System Settings →
-Privacy & Security**, scroll down, click **Open Anyway** next to Tearoff.pkg, and confirm. You only do this once. Everything the
-installer puts on your Mac then runs without warnings.
 
 <p align="center"><img src="docs/installer.png" width="560" alt="The Tearoff installer"></p>
 
