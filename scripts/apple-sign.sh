@@ -127,7 +127,9 @@ cmd_app() {
   done < <(
     { find "$app/Contents" -type d \( -name "*.framework" -o -name "*.app" -o -name "*.appex" -o -name "*.xpc" \) -prune -print
       find "$app/Contents" -type f \( -perm -u+x -o -name "*.dylib" -o -name "*.so" \) -not -path "*/_CodeSignature/*" | while IFS= read -r x; do
-        case "${x#"$app"/Contents/}" in *.framework/*|*.app/*|*.appex/*|*.xpc/*) continue ;; esac
+        rel="${x#"$app"/Contents/}"
+        # (no case here: macOS's bash 3.2 can't parse a case pattern's ")" inside <( ... ))
+        if [[ "$rel" == *.framework/* || "$rel" == *.app/* || "$rel" == *.appex/* || "$rel" == *.xpc/* ]]; then continue; fi
         is_macho "$x" && echo "$x"
       done
     } | awk '{ print length, $0 }' | sort -rn | cut -d' ' -f2-

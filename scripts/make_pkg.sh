@@ -42,7 +42,11 @@ pkgbuild --quiet --nopayload --identifier com.au12.tearoff.launch --version "$VE
 sed "s/__VERSION__/$VERSION/g" pkg/Distribution.xml > "$WORK/Distribution.xml"
 cp pkg/resources/* "$WORK/resources/"
 SIGN=()
-[[ -n "${SIGN_IDENTITY:-}" ]] && SIGN=(--sign "$SIGN_IDENTITY")
+if [[ -n "${SIGN_IDENTITY:-}" ]]; then
+  SIGN=(--sign "$SIGN_IDENTITY")
+  # look in the CI signing keychain directly, not just the search list
+  [[ -n "${APPLE_SIGN_KEYCHAIN:-}" ]] && SIGN+=(--keychain "$APPLE_SIGN_KEYCHAIN")
+fi
 productbuild --quiet --distribution "$WORK/Distribution.xml" --resources "$WORK/resources" \
   --package-path "$WORK/packages" --version "$VERSION" "${SIGN[@]+"${SIGN[@]}"}" dist/Tearoff.pkg
 echo "✓ dist/Tearoff.pkg ($VERSION, $(du -h dist/Tearoff.pkg | cut -f1 | tr -d ' '))"
